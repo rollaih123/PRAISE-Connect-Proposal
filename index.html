@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRAISE-Connect × Fig1.ai — Proposal</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #fafaf9;
+    --ink: #18181b;
+    --ink-2: #3f3f46;
+    --ink-mute: #71717a;
+    --line: #e7e5e4;
+    --line-2: #d6d3d1;
+    --accent: #b8862e;
+    --accent-bg: #fdf6e7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink-2);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    line-height: 1.7; font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 32px; }
+  .narrow { max-width: 720px; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 32px; max-width: 960px; margin: 0 auto;
+  }
+  .brand { font-weight: 600; letter-spacing: 0.5px; font-size: 14px; color: var(--ink); }
+  .brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; font-size: 13px; }
+  .nav-links a { color: var(--ink-mute); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--ink); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* HERO */
+  .hero {
+    padding: 120px 0 96px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--accent); padding: 6px 14px;
+    background: var(--accent-bg); border-radius: 999px;
+    margin-bottom: 32px; font-weight: 500;
+  }
+  h1.hero-title {
+    font-family: "Georgia", serif;
+    font-size: clamp(36px, 5.5vw, 58px);
+    line-height: 1.1; font-weight: 400;
+    letter-spacing: -1px; margin-bottom: 24px; color: var(--ink);
+  }
+  h1.hero-title em { color: var(--accent); font-style: italic; }
+  .hero-sub {
+    font-size: 19px; color: var(--ink-2);
+    max-width: 640px; margin-bottom: 56px; line-height: 1.6;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 48px;
+    padding-top: 32px; border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--ink-mute);
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .hero-meta div span {
+    display: block; color: var(--ink); margin-top: 6px;
+    font-size: 14px; font-weight: 500;
+    text-transform: none; letter-spacing: 0;
+  }
+
+  /* SECTIONS */
+  section { padding: 88px 0; border-bottom: 1px solid var(--line); }
+  .section-label {
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px; font-weight: 600;
+  }
+  h2 {
+    font-family: "Georgia", serif; font-weight: 400;
+    font-size: clamp(26px, 3.4vw, 38px); line-height: 1.2;
+    margin-bottom: 24px; letter-spacing: -0.5px; color: var(--ink);
+  }
+  h2 em { color: var(--accent); font-style: italic; }
+  p { color: var(--ink-2); margin-bottom: 16px; }
+  p.lead { font-size: 18px; color: var(--ink-2); line-height: 1.65; }
+
+  /* SHIFT CALLOUT */
+  .shift {
+    margin-top: 32px; padding: 28px 32px;
+    background: var(--bg-soft); border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .shift .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .shift .row + .row { margin-top: 12px; }
+  .shift .label {
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--ink-mute); min-width: 88px; font-weight: 600;
+  }
+  .shift .value { color: var(--ink); font-family: Georgia, serif; font-size: 17px; }
+  .shift .value em { color: var(--accent); font-style: italic; }
+
+  /* LAYERS */
+  .layers { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 32px; }
+  .layer {
+    display: grid; grid-template-columns: 60px 180px 1fr;
+    gap: 24px; align-items: center;
+    padding: 24px 28px;
+    background: var(--bg); border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .layer-num {
+    font-family: "Georgia", serif; font-style: italic;
+    font-size: 28px; color: var(--accent);
+  }
+  .layer-title { font-weight: 600; color: var(--ink); font-size: 15px; }
+  .layer-desc { color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+  @media (max-width: 720px) {
+    .layer { grid-template-columns: 1fr; gap: 8px; padding: 20px; }
+    .layer-num { font-size: 24px; }
+  }
+
+  /* JOURNEY */
+  .journey {
+    margin-top: 32px;
+    padding: 36px 24px;
+    background: var(--bg-soft); border: 1px solid var(--line);
+    border-radius: 8px; overflow-x: auto;
+  }
+  .journey-steps {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 8px; min-width: 640px;
+  }
+  .step { flex: 1; text-align: center; position: relative; }
+  .step-circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px; font-family: Georgia, serif; font-style: italic;
+    color: var(--accent); font-size: 15px;
+  }
+  .step:last-child .step-circle { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .step-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .step-desc { font-size: 11px; color: var(--ink-mute); line-height: 1.4; }
+  .step::after {
+    content: ""; position: absolute;
+    top: 20px; right: -50%; width: 100%; height: 1px;
+    background: var(--line-2); z-index: -1;
+  }
+  .step:last-child::after { display: none; }
+
+  /* CAPABILITIES + ASSETS (shared grid) */
+  .caps { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 32px;
+    border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  }
+  @media (max-width: 640px) { .caps { grid-template-columns: 1fr; } }
+  .cap {
+    padding: 18px 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .cap:nth-child(2n) { border-right: none; }
+  @media (max-width: 640px) {
+    .cap { border-right: none; }
+  }
+  .cap strong { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; font-weight: 600; }
+  .cap span { color: var(--ink-mute); font-size: 13px; line-height: 1.5; }
+
+  /* PRICING */
+  .price-table {
+    margin-top: 20px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  }
+  .price-row {
+    display: grid; grid-template-columns: 1fr 160px 120px;
+    border-bottom: 1px solid var(--line); align-items: center;
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-row.header {
+    background: var(--bg-soft); font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--ink-mute); font-weight: 600;
+  }
+  .price-row.total { background: var(--bg-soft); font-weight: 700; }
+  .price-row.total .price-cell { color: var(--ink); font-size: 16px; }
+  .price-cell { padding: 18px 22px; font-size: 14.5px; border-right: 1px solid var(--line); }
+  .price-cell:last-child { border-right: none; text-align: right; }
+  .price-cell strong { color: var(--ink); display: block; font-weight: 600; }
+  .price-cell .sub { color: var(--ink-mute); font-size: 12.5px; margin-top: 3px; display: block; }
+  .tbd { color: var(--ink-mute); font-style: italic; }
+  @media (max-width: 640px) {
+    .price-row { grid-template-columns: 1fr; }
+    .price-cell { border-right: none; border-bottom: 1px solid var(--line); text-align: left; }
+    .price-cell:last-child { border-bottom: none; }
+    .price-row.header { display: none; }
+  }
+
+  .price-block-header {
+    margin-top: 36px; padding: 12px 0 8px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; border-bottom: 1px solid var(--line);
+  }
+
+  /* NEXT STEPS */
+  .steps-list {
+    margin-top: 32px; counter-reset: stepnum;
+  }
+  .next-step {
+    display: grid; grid-template-columns: 56px 1fr; gap: 24px;
+    padding: 22px 0; border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .next-step:last-child { border-bottom: none; }
+  .next-step-num {
+    font-family: Georgia, serif; font-style: italic; font-size: 22px;
+    color: var(--accent);
+  }
+  .next-step h4 {
+    font-family: Georgia, serif; font-weight: 500;
+    font-size: 18px; color: var(--ink); margin-bottom: 4px;
+  }
+  .next-step p { font-size: 14px; color: var(--ink-2); margin: 0; line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 0; text-align: center; color: var(--ink-mute);
+    font-size: 13px; border-top: 1px solid var(--line);
+  }
+  footer .brand-mark { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">PRAISE<span>—</span>CONNECT <span>×</span> FIG1.AI</div>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#layers">Layers</a>
+      <a href="#included">Included</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#assets">To Start</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">Proposal · For Ben &amp; Linda Sawyer</div>
+    <h1 class="hero-title">An AI-enabled<br><em>transformation</em> operating system.</h1>
+    <p class="hero-sub">Built for PRAISE-Connect on the Fig1.ai platform. AI is the delivery mechanism. Ben is the source. Transformation is the outcome.</p>
+    <div class="hero-meta">
+      <div>Prepared by<span>Fig.1 AI</span></div>
+      <div>Engagement<span>AI transformation platform</span></div>
+      <div>Anchor<span>"Who's Really in Charge?"</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="overview">
+  <div class="container narrow">
+    <div class="section-label">01 · The Shift</div>
+    <h2>Not a website. <em>A system.</em></h2>
+    <p class="lead">PRAISE-Connect provides the pathway. Fig1.ai builds the engine that delivers it at scale. AI is the primary mechanism, not a support layer.</p>
+
+    <div class="shift">
+      <div class="row">
+        <div class="label">Old model</div>
+        <div class="value">Digital → Human → Transformation</div>
+      </div>
+      <div class="row">
+        <div class="label">New model</div>
+        <div class="value"><em>AI</em> → Transformation → Human <span style="color:var(--ink-mute);">(as needed)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="layers">
+  <div class="container narrow">
+    <div class="section-label">02 · The System</div>
+    <h2>Four <em>layers.</em></h2>
+    <p class="lead">One experience. Every user.</p>
+
+    <div class="layers">
+      <div class="layer">
+        <div class="layer-num">01</div>
+        <div class="layer-title">AI Entry</div>
+        <div class="layer-desc">Open assessment · Intake + safety screening · Immediate routing into the correct AI pathway.</div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">02</div>
+        <div class="layer-title">AI-Led Transformation</div>
+        <div class="layer-desc">Fully automated 6-week and 12-week PRAISE pathways. Teaching, reflection, prayer, obedience — AI-facilitated.</div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">03</div>
+        <div class="layer-title">Ongoing AI Engagement</div>
+        <div class="layer-desc">Weekly Friday Reset · 15-Min Rule daily tracker · AI nudges · Testimony capture.</div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">04</div>
+        <div class="layer-title">Human Support</div>
+        <div class="layer-desc">Secondary layer. Triggered for high-complexity cases, coaching, or testimonial capture — not as the default.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="included">
+  <div class="container">
+    <div class="section-label">03 · What's Included</div>
+    <h2>What gets <em>built.</em></h2>
+    <p class="lead" style="max-width:680px;">The platform is built on Fig1.ai's SDK and CMS — so we're configuring and extending proven infrastructure, not starting from scratch. Everything below is part of the core build.</p>
+
+    <div class="caps">
+      <div class="cap"><strong>AI Chatbot (Ben persona + general)</strong><span>Trained on Ben's books, PRAISE pathway, and Q&amp;A. Hybrid persona: Ben for book-grounded, generic for general Q&amp;A.</span></div>
+      <div class="cap"><strong>AI-powered assessment engine</strong><span>Fully open. Immediate value delivery. Routes into the correct AI pathway.</span></div>
+      <div class="cap"><strong>Intake + safety screening</strong><span>Readiness scores, support system capture, auto-flag for safety conditions, escalation logic.</span></div>
+      <div class="cap"><strong>Journey mapping engine</strong><span>Translates Fig1 flow ↔ PRAISE pathway. The "brain" that routes users to the right next step.</span></div>
+      <div class="cap"><strong>6-week PRAISE pathway (automated)</strong><span>Teaching, reflection, prayer, obedience — fully AI-delivered.</span></div>
+      <div class="cap"><strong>12-week discipleship intensive</strong><span>Deeper version with family + leadership application.</span></div>
+      <div class="cap"><strong>AI videos of Ben (HeyGen)</strong><span>AI-generated avatar videos of Ben leading users through pathway moments.</span></div>
+      <div class="cap"><strong>Chat drawer (sitewide)</strong><span>Always-available chat interface. Click in nav, drawer opens.</span></div>
+      <div class="cap"><strong>User accounts + progress tracking</strong><span>Assessment results, pathway progression, completed steps, engagement patterns.</span></div>
+      <div class="cap"><strong>15-Min Rule + Friday Reset</strong><span>Daily and weekly automated engagement loops.</span></div>
+      <div class="cap"><strong>Book storefront</strong><span>Direct integration with Audible + Kindle for both books.</span></div>
+      <div class="cap"><strong>Podcast hub + hosting</strong><span>Fig1 sets up full hosting and distribution. Native on-site experience.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container narrow">
+    <div class="section-label">04 · Investment</div>
+    <h2>Pricing.</h2>
+    <p class="lead">One-time build, one monthly management fee. Audiobook + Kindle production included. Email + CRM integration pricing pending your input on provider and automation strategy.</p>
+
+    <div class="price-block-header">Core Build (One-Time)</div>
+    <div class="price-table">
+      <div class="price-row header">
+        <div class="price-cell">Line Item</div>
+        <div class="price-cell">One-Time</div>
+        <div class="price-cell">Monthly</div>
+      </div>
+      <div class="price-row">
+        <div class="price-cell"><strong>AI Setup Fee</strong><span class="sub">AI chat training + Ben AI avatar + HeyGen video setup</span></div>
+        <div class="price-cell"><strong>$1,000</strong></div>
+        <div class="price-cell">—</div>
+      </div>
+      <div class="price-row">
+        <div class="price-cell"><strong>AI Digital Experience Build</strong><span class="sub">Platform, assessment, pathways, user accounts, chat drawer, progress tracking, book storefront, podcast hub</span></div>
+        <div class="price-cell"><strong>$18,000</strong></div>
+        <div class="price-cell">—</div>
+      </div>
+      <div class="price-row">
+        <div class="price-cell"><strong>Audiobook production</strong><span class="sub">Both books · Ben-narrated · Audible (ACX) submission</span></div>
+        <div class="price-cell"><strong>$4,000</strong></div>
+        <div class="price-cell">—</div>
+      </div>
+      <div class="price-row">
+        <div class="price-cell"><strong>Kindle formatting</strong><span class="sub">Both books · KDP formatting + submission</span></div>
+        <div class="price-cell"><strong>$1,000</strong></div>
+        <div class="price-cell">—</div>
+      </div>
+      <div class="price-row">
+        <div class="price-cell"><strong>Platform management</strong><span class="sub">Chatbot + hosting + maintenance + minor updates + 3 hours of small edits per month (additional work billed at $200/hr)</span></div>
+        <div class="price-cell">—</div>
+        <div class="price-cell"><strong>$249/mo</strong></div>
+      </div>
+      <div class="price-row total">
+        <div class="price-cell"><strong>Total</strong></div>
+        <div class="price-cell"><strong>$24,000</strong></div>
+        <div class="price-cell"><strong>$249/mo</strong></div>
+      </div>
+    </div>
+
+    <div class="price-block-header">To Be Determined</div>
+    <div class="price-table">
+      <div class="price-row">
+        <div class="price-cell"><strong>Email + CRM integration</strong><span class="sub">Pricing pending provider selection and automation depth</span></div>
+        <div class="price-cell tbd">TBD</div>
+        <div class="price-cell tbd">TBD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="assets">
+  <div class="container">
+    <div class="section-label">05 · To Get Started</div>
+    <h2>What we need <em>from you.</em></h2>
+    <p class="lead" style="max-width:680px;">A short list of assets and inputs we'll need from the PRAISE-Connect team to kick off the build. Most can be delivered during the first two weeks — nothing has to land all at once.</p>
+
+    <div class="caps">
+      <div class="cap"><strong>1–2 min video of Ben</strong><span>Ben speaking to camera, natural lighting, clean audio. We use this to generate his AI avatar and voice via HeyGen.</span></div>
+      <div class="cap"><strong>Book manuscripts</strong><span>Both published books in clean text format. The core training material for the AI chatbot.</span></div>
+      <div class="cap"><strong>The assessment</strong><span>Actual questions + answer options + the scoring/routing logic that sends a user into the correct pathway.</span></div>
+      <div class="cap"><strong>PRAISE pathway content</strong><span>Week-by-week teaching, reflection prompts, prayer scripts, and obedience steps for the 6-week journey.</span></div>
+      <div class="cap"><strong>Brand assets (if available)</strong><span>Logo files, color direction, font preferences, and any imagery guidelines. If you don't have these, we'll propose.</span></div>
+      <div class="cap"><strong>Domain access</strong><span>GoDaddy access for the six domains (PRAISE-Connect.com, Who's Really In Charge.org, etc.) so we can point DNS.</span></div>
+      <div class="cap"><strong>Email strategy preference</strong><span>Your preferred provider (SendGrid via Fig1, HubSpot, Mailchimp, etc.) and how deep the automation should go.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="container narrow">
+    <div class="section-label">06 · Next Steps</div>
+    <h2>How we <em>start.</em></h2>
+
+    <div class="steps-list">
+      <div class="next-step">
+        <div class="next-step-num">01</div>
+        <div>
+          <h4>Agree on the proposal</h4>
+          <p>Review, flag anything that needs adjusting, and align on scope and pricing.</p>
+        </div>
+      </div>
+      <div class="next-step">
+        <div class="next-step-num">02</div>
+        <div>
+          <h4>Paperwork &amp; payment terms</h4>
+          <p>SOW and contracts signed. Payment terms agreed. Deposit invoice issued.</p>
+        </div>
+      </div>
+      <div class="next-step">
+        <div class="next-step-num">03</div>
+        <div>
+          <h4>We start building</h4>
+          <p>We begin with the architecture and everything Ben has already shared — there's a lot to work from. The one thing we need up front to kick off the AI side is the 1–2 minute video of Ben.</p>
+        </div>
+      </div>
+      <div class="next-step">
+        <div class="next-step-num">04</div>
+        <div>
+          <h4>Assets flow in parallel</h4>
+          <p>Ben &amp; Linda gather and send the remaining assets as they're ready. We fill in the gaps as they come in — no single asset blocks progress.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Prepared by <span class="brand-mark">Fig.1 AI</span> for Ben &amp; Linda Sawyer · PRAISE-Connect × Fig1.ai Unified Platform</p>
+  </div>
+</footer>
+
+</body>
+</html>
